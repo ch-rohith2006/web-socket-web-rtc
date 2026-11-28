@@ -1,8 +1,7 @@
-
 import { ORPCError } from "@orpc/server";
 import { protectedProcedure } from "../../index";
-import { studentDashboardInputSchema } from "../../schemas/student/dashboard.schema";
-import { getStudentDashboard } from "../../apis/student/dashboard.api";
+import { studentDashboardInputSchema } from "./dashboard.schema";
+import { getStudentDashboard } from "../../students/dashboard";
 
 export const studentDashboardRoute = protectedProcedure
   .input(studentDashboardInputSchema)

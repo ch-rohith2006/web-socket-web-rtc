@@ -1,8 +1,8 @@
 
 import { and, desc, eq, gte, inArray } from "drizzle-orm";
 
-import type { Database } from "@web-socket-web-rtc/db";
 
+import type { Database } from "@web-socket-web-rtc/db";
 import { user } from "@web-socket-web-rtc/db/schema/auth";
 import {
   studentProfile,
@@ -250,3 +250,4 @@ export async function getStudentDashboard({
     })),
   };
 }
+
