@@ -1,24 +1,11 @@
-import {
-  and,
-  asc,
-  count,
-  desc,
-  eq,
-  ilike,
-  or,
-  sql,
-} from "drizzle-orm";
+import {and,asc,count,desc,eq,ilike,or,sql,} from "drizzle-orm";
 
 import type { Database } from "@web-socket-web-rtc/db";
-
 import { user } from "@web-socket-web-rtc/db/schema/auth";
 import { course } from "@web-socket-web-rtc/db/schema/course";
 import { enrollment } from "@web-socket-web-rtc/db/schema/enrollments";
 
-import type {
-  CoursesInput,
-  CoursesResponse,
-} from "../routers/student/courses.schema";
+import type {CoursesInput,CoursesResponse,} from "../routers/student/courses.schema";
 
 type CoursesDependencies = {
   db: Database;
@@ -30,7 +17,6 @@ export async function getCourses({
   input,
 }: CoursesDependencies): Promise<CoursesResponse> {
   const { search, category, level, sortBy, page, limit } = input;
-
   const filters = [
     eq(course.isPublished, true),
     category ? eq(course.category, category) : undefined,

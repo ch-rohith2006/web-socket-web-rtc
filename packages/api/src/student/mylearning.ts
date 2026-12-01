@@ -146,20 +146,7 @@ export async function getMyLearning({
           (item) => item.status === input.status
         );
 
-        //get certificates
- const certificateRows = await db
-    .select({
-      id: certificate.id,
-      certificateNumber: certificate.certificateNumber,
-      courseTitle: course.title,
-      instructorName: user.name,
-      issuedAt: certificate.issuedAt,
-    })
-    .from(certificate)
-    .innerJoin(course, eq(certificate.courseId, course.id))
-    .innerJoin(user, eq(course.teacherId, user.id))
-    .where(eq(certificate.studentId, student.id))
-    .orderBy(desc(certificate.issuedAt));
+       
 
     // 7. Get certificates
   const certificateRows = await db

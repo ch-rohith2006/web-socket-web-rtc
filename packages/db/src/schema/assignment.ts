@@ -12,6 +12,10 @@ export const assignment = pgTable("assignment", {
   title: text("title").notNull(),
   description: text("description"),
   attachmentUrl: text("attachment_url"),
+  type: text("type")
+    .$type<"practical" | "project" | "case-study" | "exercise">()
+    .notNull()
+    .default("practical"),
   totalMarks: integer("total_marks").default(100).notNull(),
   dueDate: timestamp("due_date"),
   isPublished: boolean("is_published").default(false).notNull(),
