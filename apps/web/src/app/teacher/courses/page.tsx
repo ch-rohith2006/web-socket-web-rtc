@@ -113,7 +113,7 @@ export default function TeacherCoursesPage() {
               Teacher Workspace
             </p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
-              My Courses
+              Courses
             </h1>
             <p className="mt-2 text-sm text-slate-500">
               Create, organize and manage your learning courses.

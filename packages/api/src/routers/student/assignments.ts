@@ -12,5 +12,6 @@ export const studentAssignmentsRouter = {
         studentId: context.session!.user.id,
         input,
       });
+      
     }),
 };

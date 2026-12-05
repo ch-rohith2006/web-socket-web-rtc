@@ -32,7 +32,7 @@ const navigation = [
     icon: LayoutDashboard,
   },
   {
-    name: "My Courses",
+    name: "My-Courses",
     href: "/teacher/courses",
     icon: BookOpen,
   },

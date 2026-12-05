@@ -1,4 +1,4 @@
-
+import { ORPCError } from "@orpc/server";
 import { protectedProcedure } from "../../index";
 import {getStudentCertificates,getStudentCertificateById,} from "../../student/certificates";
 import {certificatesInputSchema,certificateDetailInputSchema,} from "./certificates.schema";
@@ -25,7 +25,7 @@ export const studentCertificatesRouter = {
         certificateId: input.certificateId,
       });
     if (!result) {
-        throw new Error("Certificate not found");
+        throw new ORPCError("Certificate not found");
       }
      return result;
     }),
