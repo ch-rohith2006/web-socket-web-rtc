@@ -7,6 +7,7 @@ import { auth, db } from "../services";
 
 import { registerMessageHandlers } from "./message.handler";
 import { registerNotificationHandlers } from "./notifications.handler";
+import { registerPresenceHandlers } from "./presence.handler";
 
 export const io = new SocketIOServer({
   cors: {
@@ -58,6 +59,9 @@ registerMessageHandlers(io, db);
 
 // Register real-time notification handlers.
 registerNotificationHandlers(io);
+
+// Register online/offline presence handlers.
+registerPresenceHandlers(io);
 
 // Connection events.
 io.on("connection", (socket) => {
